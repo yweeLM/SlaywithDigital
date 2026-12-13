@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Sora } from "next/font/google";
 import { config } from "@/lib/config";
+import { Nav, MobileCtaBar } from "@/components/site/nav";
+import { Footer } from "@/components/site/footer";
 import "./globals.css";
 
 const inter = Inter({
@@ -19,13 +21,18 @@ const sora = Sora({
 export const metadata: Metadata = {
     metadataBase: new URL(config.siteUrl),
     title: {
-        default: `${config.brand.name} — ${config.brand.tagline}`,
+        default: `${config.brand.name} | ${config.brand.tagline}`,
         template: `%s · ${config.brand.name}`,
     },
     description: config.brand.description,
     keywords: [
+        "executive coaching",
+        "AI readiness",
+        "digital leadership",
+        "leadership team workshop",
+        "cyberpsychology",
+        "ADHD coaching for leaders",
         "digital media marketing",
-        "digital marketing consultant",
         "social media strategy",
         "content strategy",
         "marketing consultancy",
@@ -41,13 +48,13 @@ export const metadata: Metadata = {
         type: "website",
         url: config.siteUrl,
         siteName: config.brand.name,
-        title: `${config.brand.name} — ${config.brand.tagline}`,
+        title: `${config.brand.name} | ${config.brand.tagline}`,
         description: config.brand.description,
         locale: "en_GB",
     },
     twitter: {
         card: "summary_large_image",
-        title: `${config.brand.name} — ${config.brand.tagline}`,
+        title: `${config.brand.name} | ${config.brand.tagline}`,
         description: config.brand.description,
     },
     robots: {
@@ -58,7 +65,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-    themeColor: "#0b0b0c",
+    themeColor: "#16233b",
     width: "device-width",
     initialScale: 1,
 };
@@ -93,7 +100,10 @@ export default function RootLayout({
             <body
                 className={`${inter.variable} ${sora.variable} font-sans antialiased bg-paper text-ink`}
             >
-                {children}
+                <Nav />
+                <main>{children}</main>
+                <Footer />
+                <MobileCtaBar />
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

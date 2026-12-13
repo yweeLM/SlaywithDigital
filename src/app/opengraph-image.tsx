@@ -3,7 +3,7 @@ import { config } from "@/lib/config";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = `${config.brand.name} — ${config.brand.tagline}`;
+export const alt = `${config.brand.name} | ${config.brand.tagline}`;
 
 export default function OpengraphImage() {
     return new ImageResponse(
@@ -15,7 +15,7 @@ export default function OpengraphImage() {
                     display: "flex",
                     flexDirection: "column",
                     justifyContent: "space-between",
-                    background: "#0b0b0c",
+                    background: "#16233b",
                     padding: 80,
                     color: "white",
                 }}
@@ -47,14 +47,14 @@ export default function OpengraphImage() {
                         style={{
                             display: "flex",
                             flexDirection: "column",
-                            fontSize: 72,
+                            fontSize: 64,
                             fontWeight: 800,
                             lineHeight: 1.05,
                             letterSpacing: -2,
                         }}
                     >
-                        <span>Use digital media to</span>
-                        <span style={{ color: "#e11d2e" }}>grow your business.</span>
+                        <span>Lead clearly inside.</span>
+                        <span style={{ color: "#ff5a66" }}>Deliver digital & AI results outside.</span>
                     </div>
                     <div
                         style={{
@@ -63,7 +63,7 @@ export default function OpengraphImage() {
                             color: "rgba(255,255,255,0.7)",
                         }}
                     >
-                        Digital media marketing consultancy
+                        Executive coaching · Team AI readiness · The 7Cs
                     </div>
                 </div>
             </div>

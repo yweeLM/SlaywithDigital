@@ -11,6 +11,10 @@
     --color-brand-dark: #c2121f;
     --color-brand-soft: #fdeaec;
 
+    --color-navy: #16233b;
+    --color-navy-deep: #0e1729;
+    --color-slate: #475569;
+
     --color-muted: #57534e;
     --color-line: #ece9e4;
 }
@@ -70,6 +74,13 @@
 
 .group\/marquee:hover .animate-marquee {
     animation-play-state: paused;
+}
+
+/* Leave room for the sticky mobile CTA bar. */
+@media (max-width: 767px) {
+    body {
+        padding-bottom: 4.5rem;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

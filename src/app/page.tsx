@@ -1,105 +1,108 @@
 import Image from "next/image";
-import {
-    ArrowRight,
-    Check,
-    Compass,
-    Users,
-    MessageCircle,
-    Route,
-    Star,
-    TrendingUp,
-    CalendarCheck,
-    UserPlus,
-} from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Brain, Users, TrendingUp, Star, Award } from "lucide-react";
 import {
     config,
-    companies,
-    services,
-    outcomes,
+    impactCards,
+    roadmap,
+    credentialBadges,
     testimonials,
+    testimonialOutcomes,
 } from "@/lib/config";
-import { Nav } from "@/components/site/nav";
-import { Logo } from "@/components/site/logo";
 import { Reveal } from "@/components/site/reveal";
-import { SevenCs } from "@/components/site/seven-cs";
-
-const serviceIcons = [Compass, Users, MessageCircle, Route];
+import { LeadMagnet } from "@/components/site/lead-magnet";
+import { AwareModel } from "@/components/site/aware-model";
+import { FinalCta } from "@/components/site/final-cta";
+import {
+    ButtonPrimary,
+    ButtonGhost,
+    Eyebrow,
+    SectionHead,
+    SmartLink,
+} from "@/components/site/ui";
+import { cn } from "@/lib/utils";
 
 export default function Home() {
     return (
         <div id="top">
-            <Nav />
-            <main>
-                <Hero />
-                <Marquee />
-                <Problem />
-                <Program />
-                <Services />
-                <Results />
-                <Testimonials />
-                <FinalCta />
-                <TrustStrip />
-            </main>
-            <Footer />
+            <Hero />
+            <LeadMagnet />
+            <Philosophy />
+            <ThePlan />
+            <Aware />
+            <WhyWorkWithMe />
+            <Proof />
+            <FinalCta />
         </div>
     );
 }
 
+/* 1. Hero ---------------------------------------------------------------- */
+
 function Hero() {
+    const trust = [
+        "EMCC-Accredited Coach",
+        "Yale MBA",
+        "Cyberpsychology & ADHD Coaching Specialist",
+        "10+ Years Executive Experience",
+    ];
     return (
-        <section className="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24">
+        <section className="relative overflow-hidden bg-cream pt-28 pb-16 sm:pt-36 sm:pb-20">
             <div
                 aria-hidden
-                className="pointer-events-none absolute -top-32 right-[-10%] size-[34rem] rounded-full bg-brand-soft blur-3xl"
+                className="pointer-events-none absolute -top-40 right-[-10%] size-[36rem] rounded-full bg-navy/5 blur-3xl"
             />
-            <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.05fr_0.95fr]">
+            <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[3fr_2fr]">
                 <div>
                     <Reveal>
-                        <span className="inline-flex items-center gap-2 rounded-full border border-line bg-cream px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-muted">
-                            <span className="size-1.5 rounded-full bg-brand" />
-                            Digital media marketing consultancy
+                        <span className="inline-flex items-start gap-2 rounded-2xl border border-line bg-paper px-3.5 py-1.5 text-[11px] font-semibold uppercase leading-relaxed tracking-[0.14em] text-slate sm:rounded-full">
+                            <span className="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-brand" />
+                            <span>
+                                Yale MBA • EMCC-Accredited Coach • Cyberpsychology & ADHD
+                                Leadership
+                            </span>
                         </span>
                     </Reveal>
                     <Reveal delay={60}>
-                        <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-6xl">
-                            Use digital media to{" "}
-                            <span className="text-brand">grow your business</span>.
+                        <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-navy sm:text-5xl lg:text-[3.6rem]">
+                            Upgrade how you lead internally.{" "}
+                            <span className="text-brand">
+                                Deliver measurable digital & AI results externally.
+                            </span>
                         </h1>
                     </Reveal>
                     <Reveal delay={120}>
-                        <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-                            If you are not online, you are not in business. Slay with
-                            Digital gives business owners a proven, step-by-step plan
-                            to show up consistently, attract the right audience, and
-                            turn followers into paying customers, without the
-                            overwhelm.
+                        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate">
+                            Digital transformation stalls when the leader at the helm
+                            is overloaded. I work privately with CEOs, founders and
+                            senior teams to clear cognitive friction, build goal-led AI
+                            confidence and bring stakeholders with you. The result:
+                            measurable team performance and commercial growth.
                         </p>
                     </Reveal>
                     <Reveal delay={180}>
-                        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                            <a
-                                href={config.quizUrl}
-                                className="group inline-flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-brand/25 transition-colors hover:bg-brand-dark"
-                            >
-                                Take the free 2-minute audit
-                                <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" />
-                            </a>
-                            <a
-                                href="#program"
-                                className="inline-flex items-center justify-center gap-2 rounded-full border border-line bg-paper px-6 py-3.5 text-base font-semibold text-ink transition-colors hover:border-ink/30"
-                            >
-                                Explore the 7 C&apos;s
-                            </a>
+                        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                            <ButtonPrimary href={config.links.clarityCall} className="text-center sm:whitespace-nowrap">
+                                Book Your Executive Clarity Call
+                            </ButtonPrimary>
+                            <ButtonGhost href="#audit" className="text-center sm:whitespace-nowrap">
+                                Take the Free 3-Minute AI Readiness Audit
+                            </ButtonGhost>
                         </div>
                     </Reveal>
                     <Reveal delay={240}>
-                        <p className="mt-8 text-sm text-muted">
-                            Strategy shaped alongside teams at{" "}
-                            <span className="font-semibold text-ink">Google</span>,{" "}
-                            <span className="font-semibold text-ink">Bloomberg</span>,{" "}
-                            <span className="font-semibold text-ink">JPMorgan</span> and{" "}
-                            <span className="font-semibold text-ink">PwC</span>.
-                        </p>
+                        <ul className="mt-8 flex flex-wrap gap-x-4 gap-y-2 text-sm text-slate">
+                            {trust.map((t, i) => (
+                                <li key={t} className="flex items-center gap-4">
+                                    {i > 0 && (
+                                        <span aria-hidden className="text-line">
+                                            |
+                                        </span>
+                                    )}
+                                    <span className="font-medium">{t}</span>
+                                </li>
+                            ))}
+                        </ul>
                     </Reveal>
                 </div>
 
@@ -112,241 +115,191 @@ function Hero() {
 }
 
 function HeroVisual() {
-    const bars = [38, 46, 42, 58, 64, 76, 92];
+    const steps = [
+        { n: "1", label: "Inner Clarity", sub: "AWARE" },
+        { n: "2", label: "Team & AI Readiness", sub: "Workshops" },
+        { n: "3", label: "External Growth", sub: "The 7Cs" },
+    ];
     return (
-        <div className="relative mx-auto w-full max-w-md">
-            <div className="rounded-3xl border border-line bg-paper p-6 shadow-xl shadow-ink/5 sm:p-7">
-                <div className="flex items-center justify-between">
-                    <Logo />
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-brand">
-                        <span className="size-1.5 animate-pulse rounded-full bg-brand" />
-                        Live
-                    </span>
+        <div className="relative mx-auto w-full max-w-sm">
+            <div className="overflow-hidden rounded-3xl border border-line bg-paper shadow-xl shadow-navy/10">
+                <div className="relative aspect-[4/5] w-full">
+                    <Image
+                        src={config.founder.photo}
+                        alt={`${config.founder.name}, executive coach`}
+                        fill
+                        priority
+                        sizes="(min-width: 1024px) 384px, 90vw"
+                        className="object-cover"
+                    />
                 </div>
-
-                <p className="mt-6 text-sm font-medium text-muted">Growth snapshot</p>
-                <div className="mt-3 flex items-baseline gap-2">
-                    <span className="font-display text-3xl font-extrabold tracking-tight text-ink">
-                        +186%
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-sm font-semibold text-brand">
-                        <TrendingUp className="size-4" />
-                        engagement
-                    </span>
-                </div>
-
-                <div className="mt-5 flex h-28 items-end justify-between gap-2">
-                    {bars.map((h, i) => (
-                        <div
-                            key={i}
-                            className={
-                                i === bars.length - 1
-                                    ? "w-full rounded-md bg-brand"
-                                    : "w-full rounded-md bg-ink/10"
-                            }
-                            style={{ height: `${h}%` }}
-                        />
+            </div>
+            <div className="relative -mt-14 mx-4 rounded-2xl border border-line bg-paper p-4 shadow-lg sm:mx-6">
+                <ol className="flex items-center justify-between gap-1">
+                    {steps.map((s, i) => (
+                        <li key={s.n} className="flex items-center gap-1">
+                            <div className="text-center">
+                                <span
+                                    className={cn(
+                                        "mx-auto grid size-8 place-items-center rounded-full font-display text-sm font-bold",
+                                        i === 0
+                                            ? "bg-brand text-white"
+                                            : "bg-navy text-white",
+                                    )}
+                                >
+                                    {s.n}
+                                </span>
+                                <p className="mt-1.5 text-[11px] font-bold leading-tight text-navy">
+                                    {s.label}
+                                </p>
+                                <p className="text-[10px] text-slate">{s.sub}</p>
+                            </div>
+                            {i < steps.length - 1 && (
+                                <ArrowRight className="mb-6 size-4 shrink-0 text-slate/50" />
+                            )}
+                        </li>
                     ))}
-                </div>
-
-                <div className="mt-6 space-y-2.5">
-                    <StatRow label="Followers to customers" value="1 in 5" />
-                    <StatRow label="Posting consistency" value="On plan" />
-                </div>
-            </div>
-
-            <div className="absolute -right-3 -top-4 hidden rounded-2xl border border-line bg-paper px-3.5 py-2.5 shadow-lg sm:flex sm:items-center sm:gap-2">
-                <span className="grid size-7 place-items-center rounded-lg bg-brand-soft text-brand">
-                    <CalendarCheck className="size-4" />
-                </span>
-                <span className="text-xs font-semibold text-ink">
-                    Quarterly calendar
-                </span>
-            </div>
-            <div className="absolute -bottom-4 -left-3 hidden rounded-2xl border border-line bg-paper px-3.5 py-2.5 shadow-lg sm:flex sm:items-center sm:gap-2">
-                <span className="grid size-7 place-items-center rounded-lg bg-brand text-white">
-                    <UserPlus className="size-4" />
-                </span>
-                <span className="text-xs font-semibold text-ink">New customer</span>
+                </ol>
             </div>
         </div>
     );
 }
 
-function StatRow({ label, value }: { label: string; value: string }) {
-    return (
-        <div className="flex items-center justify-between rounded-xl bg-cream px-3.5 py-2.5">
-            <span className="text-sm text-muted">{label}</span>
-            <span className="font-display text-sm font-bold text-ink">{value}</span>
-        </div>
-    );
-}
+/* 3. Philosophy ---------------------------------------------------------- */
 
-function Marquee() {
-    const row = [...companies, ...companies];
-    return (
-        <section className="border-y border-line bg-cream py-7">
-            <p className="mb-5 text-center text-xs font-semibold uppercase tracking-[0.2em] text-muted">
-                Worked at &amp; consulted with
-            </p>
-            <div className="group/marquee relative overflow-hidden">
-                <div className="flex w-max animate-marquee items-center gap-12 pr-12">
-                    {row.map((name, i) => (
-                        <span
-                            key={i}
-                            className="whitespace-nowrap font-display text-lg font-bold text-ink/40"
-                        >
-                            {name}
-                        </span>
-                    ))}
-                </div>
-                <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-cream to-transparent" />
-                <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-cream to-transparent" />
-            </div>
-        </section>
-    );
-}
-
-function Problem() {
+function Philosophy() {
+    const icons = [Brain, Users, TrendingUp];
     return (
         <section className="py-20 sm:py-28">
-            <div className="mx-auto max-w-3xl px-5 text-center sm:px-8">
+            <div className="mx-auto max-w-[800px] px-5 sm:px-8">
                 <Reveal>
-                    <SectionEyebrow>The reality</SectionEyebrow>
+                    <Eyebrow>The inside-out philosophy</Eyebrow>
                 </Reveal>
                 <Reveal delay={60}>
-                    <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
-                        If you are not online, you are not in business.
+                    <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">
+                        Why internal clarity is your greatest commercial multiplier
                     </h2>
                 </Reveal>
                 <Reveal delay={120}>
-                    <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted">
-                        Buyer behaviour has changed. Most people start their purchase
-                        decisions online. So how well are you positioned? How are you
-                        using digital media to grow your business, reach and serve your
-                        customers?
-                    </p>
+                    <div className="mt-6 space-y-5 text-lg leading-relaxed text-slate">
+                        <p>
+                            Most consultants hand you technology checklists without
+                            understanding how the human brain responds to digital
+                            overload and change. Traditional coaches offer
+                            surface-level motivation without commercial rigour or AI
+                            fluency. Neither creates lasting business change.
+                        </p>
+                        <p>
+                            Real digital transformation happens from the{" "}
+                            <strong className="text-navy">inside out</strong>. I bring
+                            together cyberpsychology, evidence-based behavioural
+                            science, neuro-inclusive leadership principles and Yale
+                            MBA commercial strategy to help you cut context-switching,
+                            calm always-on reactivity and build intentional AI
+                            confidence. When you upgrade how you lead inside, two
+                            measurable shifts follow: your team gets on board faster,
+                            and your external growth scales without burnout.
+                        </p>
+                    </div>
                 </Reveal>
             </div>
 
-            <div className="mx-auto mt-12 grid max-w-4xl gap-4 px-5 sm:grid-cols-3 sm:px-8">
-                {[
-                    {
-                        title: "No clear strategy",
-                        copy: "Posting when you remember. No content plan, no clear message, no link to revenue.",
-                    },
-                    {
-                        title: "Inconsistent presence",
-                        copy: "Showing up in bursts, then going quiet, so your audience never builds the trust that leads to a sale.",
-                    },
-                    {
-                        title: "Followers that do not convert",
-                        copy: "Plenty of likes and views. But when you look at your sales, digital is not pulling its weight.",
-                    },
-                ].map((p, i) => (
-                    <Reveal key={p.title} delay={i * 80} className="h-full">
-                        <div className="h-full rounded-2xl border border-line bg-paper p-6">
-                            <span className="font-display text-sm font-bold text-brand">
-                                0{i + 1}
-                            </span>
-                            <h3 className="mt-2 font-display text-lg font-bold text-ink">
-                                {p.title}
-                            </h3>
-                            <p className="mt-2 text-sm leading-relaxed text-muted">
-                                {p.copy}
-                            </p>
-                        </div>
-                    </Reveal>
-                ))}
+            <div className="mx-auto mt-14 grid max-w-6xl gap-4 px-5 sm:px-8 md:grid-cols-3">
+                {impactCards.map((c, i) => {
+                    const Icon = icons[i];
+                    return (
+                        <Reveal key={c.title} delay={i * 80} className="h-full">
+                            <div className="h-full rounded-2xl border border-line bg-cream p-7">
+                                <span className="grid size-11 place-items-center rounded-xl bg-navy text-white">
+                                    <Icon className="size-5" />
+                                </span>
+                                <p className="mt-5 font-display text-sm font-bold text-brand">
+                                    {i + 1}. {c.who}
+                                </p>
+                                <h3 className="mt-1 font-display text-xl font-bold text-navy">
+                                    {c.title}
+                                </h3>
+                                <p className="mt-2 leading-relaxed text-slate">{c.copy}</p>
+                            </div>
+                        </Reveal>
+                    );
+                })}
             </div>
         </section>
     );
 }
 
-function Program() {
-    return (
-        <section id="program" className="scroll-mt-20 bg-cream py-20 sm:py-28">
-            <div className="mx-auto max-w-6xl px-5 sm:px-8">
-                <div className="max-w-2xl">
-                    <Reveal>
-                        <SectionEyebrow>The framework</SectionEyebrow>
-                    </Reveal>
-                    <Reveal delay={60}>
-                        <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
-                            The 7 C&apos;s Digital Media Marketing Program
-                        </h2>
-                    </Reveal>
-                    <Reveal delay={120}>
-                        <p className="mt-5 text-lg leading-relaxed text-muted">
-                            A proven framework, delivered through consulting,
-                            coaching, or training, that gives you a simple, repeatable
-                            system to plan your content, build your audience, and
-                            convert followers into customers. Tailored entirely to your
-                            brand.
-                        </p>
-                    </Reveal>
-                </div>
+/* 4. The Plan ------------------------------------------------------------ */
 
-                <Reveal delay={120} className="mt-12">
-                    <SevenCs />
+function ThePlan() {
+    return (
+        <section id="the-plan" className="scroll-mt-20 bg-cream py-20 sm:py-28">
+            <div className="mx-auto max-w-7xl px-5 sm:px-8">
+                <Reveal>
+                    <SectionHead
+                        center
+                        eyebrow="The plan"
+                        title="One clear plan: from cognitive overload to measurable growth"
+                        sub="Whether you start with a quick diagnostic or a full leadership intensive, every engagement follows a structured, commercial progression."
+                    />
                 </Reveal>
-            </div>
-        </section>
-    );
-}
 
-function Services() {
-    return (
-        <section id="services" className="scroll-mt-20 py-20 sm:py-28">
-            <div className="mx-auto max-w-6xl px-5 sm:px-8">
-                <div className="max-w-2xl">
-                    <Reveal>
-                        <SectionEyebrow>How we work together</SectionEyebrow>
-                    </Reveal>
-                    <Reveal delay={60}>
-                        <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
-                            Ways to slay with digital
-                        </h2>
-                    </Reveal>
-                    <Reveal delay={110}>
-                        <p className="mt-5 text-lg leading-relaxed text-muted">
-                            Not sure which is right for you?{" "}
-                            <a
-                                href={config.quizUrl}
-                                className="font-semibold text-brand underline-offset-4 hover:underline"
-                            >
-                                Take the free audit
-                            </a>{" "}
-                            and I&apos;ll point you in the right direction.
-                        </p>
-                    </Reveal>
-                </div>
-
-                <div className="mt-12 grid gap-4 sm:grid-cols-2">
-                    {services.map((s, i) => {
-                        const Icon = serviceIcons[i] ?? Compass;
+                <div className="mt-14 grid gap-5 lg:grid-cols-3">
+                    {roadmap.map((r, i) => {
+                        const href = r.href === "AUDIT90" ? config.links.audit90 : r.href;
+                        const note =
+                            r.note === "audit"
+                                ? `${config.pricing.audit90}. 100% credited if you upgrade to the 6-session intensive within 14 days.`
+                                : r.note;
                         return (
-                            <Reveal key={s.title} delay={i * 70} className="h-full">
-                                <div className="group h-full rounded-2xl border border-line bg-paper p-7 transition-all duration-200 hover:-translate-y-1 hover:border-brand/40 hover:shadow-xl hover:shadow-ink/5">
-                                    <span className="grid size-12 place-items-center rounded-xl bg-brand-soft text-brand transition-colors group-hover:bg-brand group-hover:text-white">
-                                        <Icon className="size-6" />
-                                    </span>
-                                    <h3 className="mt-5 font-display text-xl font-bold text-ink">
-                                        {s.title}
+                            <Reveal key={r.step} delay={i * 90} className="relative h-full">
+                                <SmartLink
+                                    href={href}
+                                    className={cn(
+                                        "group flex h-full flex-col rounded-3xl border bg-paper p-7 transition-all duration-200 hover:-translate-y-1 hover:border-brand hover:shadow-2xl hover:shadow-navy/10 sm:p-8",
+                                        i === 0 ? "border-brand/40" : "border-line",
+                                    )}
+                                >
+                                    <div className="flex items-center justify-between">
+                                        <span className="font-display text-sm font-extrabold tracking-wide text-slate">
+                                            STEP {r.step}
+                                        </span>
+                                        <span
+                                            className={cn(
+                                                "rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em]",
+                                                i === 0
+                                                    ? "bg-brand text-white"
+                                                    : "bg-navy/5 text-navy",
+                                            )}
+                                        >
+                                            {r.badge}
+                                        </span>
+                                    </div>
+                                    <p className="mt-6 text-sm font-semibold text-brand">
+                                        {r.stage}
+                                    </p>
+                                    <h3 className="mt-1.5 font-display text-xl font-bold leading-snug text-navy">
+                                        {r.title}
                                     </h3>
-                                    <p className="mt-3 text-sm leading-relaxed text-muted">
-                                        <span className="font-semibold text-ink">
-                                            What you get:
-                                        </span>{" "}
-                                        {s.whatYouGet}
+                                    <p className="mt-3 leading-relaxed text-slate">
+                                        {r.copy}
                                     </p>
-                                    <p className="mt-2 text-sm leading-relaxed text-muted">
-                                        <span className="font-semibold text-ink">
-                                            Best for:
-                                        </span>{" "}
-                                        {s.bestFor}
+                                    <p className="mt-4 flex-grow text-sm italic text-slate/90">
+                                        {note}
                                     </p>
-                                </div>
+                                    <span className="mt-6 inline-flex items-center gap-1.5 font-semibold text-navy group-hover:text-brand">
+                                        {r.cta}
+                                        <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                                    </span>
+                                </SmartLink>
+                                {i < roadmap.length - 1 && (
+                                    <span
+                                        aria-hidden
+                                        className="absolute -right-4 top-1/2 z-10 hidden size-8 -translate-y-1/2 place-items-center rounded-full border border-line bg-paper text-navy shadow lg:grid"
+                                    >
+                                        <ArrowRight className="size-4" />
+                                    </span>
+                                )}
                             </Reveal>
                         );
                     })}
@@ -356,75 +309,131 @@ function Services() {
     );
 }
 
-function Results() {
-    return (
-        <section id="results" className="scroll-mt-20 bg-ink py-20 text-white sm:py-28">
-            <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2">
-                <div>
-                    <Reveal>
-                        <span className="font-display text-xs font-bold uppercase tracking-[0.2em] text-brand">
-                            The outcome
-                        </span>
-                    </Reveal>
-                    <Reveal delay={60}>
-                        <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
-                            Here is what you walk away with.
-                        </h2>
-                    </Reveal>
-                    <Reveal delay={120}>
-                        <p className="mt-5 text-lg leading-relaxed text-white/70">
-                            Whether we work together through consulting, coaching, or
-                            training, every engagement is built around the 7 C&apos;s
-                            framework, giving you the strategy, the system, and the
-                            skills to grow your business online with confidence.
-                        </p>
-                    </Reveal>
-                </div>
+/* 5. AWARE --------------------------------------------------------------- */
 
-                <ul className="grid gap-3">
-                    {outcomes.map((o, i) => (
-                        <Reveal as="li" key={o} delay={i * 70}>
-                            <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
-                                <span className="grid size-7 shrink-0 place-items-center rounded-full bg-brand text-white">
-                                    <Check className="size-4" />
-                                </span>
-                                <span className="font-display text-lg font-semibold">
-                                    {o}
-                                </span>
-                            </div>
-                        </Reveal>
-                    ))}
-                </ul>
+function Aware() {
+    return (
+        <section className="py-20 sm:py-28">
+            <div className="mx-auto max-w-6xl px-5 sm:px-8">
+                <Reveal>
+                    <SectionHead
+                        eyebrow="The methodology"
+                        title="Inside the AWARE Digital Leadership Model"
+                        sub="Where cyberpsychology, behavioural science, neuro-inclusive leadership and commercial strategy come together."
+                    />
+                </Reveal>
+                <Reveal delay={100} className="mt-12">
+                    <AwareModel />
+                </Reveal>
             </div>
         </section>
     );
 }
 
-function Testimonials() {
+/* 6. Why work with me ---------------------------------------------------- */
+
+function WhyWorkWithMe() {
+    return (
+        <section className="bg-cream py-20 sm:py-28">
+            <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2">
+                <Reveal>
+                    <div className="relative aspect-[4/5] overflow-hidden rounded-3xl shadow-xl shadow-navy/10">
+                        <Image
+                            src={config.founder.photo}
+                            alt={config.founder.name}
+                            fill
+                            sizes="(min-width: 1024px) 560px, 100vw"
+                            className="object-cover"
+                        />
+                    </div>
+                </Reveal>
+                <div>
+                    <Reveal>
+                        <Eyebrow>Why work with {config.founder.name}</Eyebrow>
+                    </Reveal>
+                    <Reveal delay={60}>
+                        <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">
+                            Commercial MBA rigour meets deep human & neuro-inclusive
+                            expertise
+                        </h2>
+                    </Reveal>
+                    <Reveal delay={120}>
+                        <div className="mt-6 space-y-5 text-lg leading-relaxed text-slate">
+                            <p>
+                                I help leaders change how they work on the inside so
+                                measurable commercial change can happen on the
+                                outside.
+                            </p>
+                            <p>
+                                With a <strong className="text-navy">Yale MBA</strong>,{" "}
+                                <strong className="text-navy">EMCC accreditation</strong>,
+                                over 10 years of coaching experience, and specialist
+                                training in cyberpsychology and ADHD coaching, I bring
+                                together disciplines most consultants keep in silos.
+                                Modern digital and AI environments are engineered to
+                                hijack attention, especially for neurodivergent and
+                                fast-moving entrepreneurial brains. Together, we pair
+                                evidence-based behavioural science with commercial
+                                strategy to build practical cognitive scaffolding, so
+                                you and your team lead technology with intent.
+                            </p>
+                        </div>
+                    </Reveal>
+                    <div className="mt-8 grid gap-3 sm:grid-cols-2">
+                        {credentialBadges.map((b, i) => (
+                            <Reveal key={b.title} delay={i * 60}>
+                                <div className="flex h-full items-start gap-3 rounded-2xl border border-line bg-paper p-4">
+                                    <Award className="mt-0.5 size-5 shrink-0 text-brand" />
+                                    <div>
+                                        <p className="font-display font-bold text-navy">
+                                            {b.title}
+                                        </p>
+                                        <p className="text-sm text-slate">{b.detail}</p>
+                                    </div>
+                                </div>
+                            </Reveal>
+                        ))}
+                    </div>
+                    <Reveal delay={200}>
+                        <Link
+                            href="/about"
+                            className="group mt-8 inline-flex items-center gap-1.5 font-semibold text-navy hover:text-brand"
+                        >
+                            More about {config.founder.name.split(" ")[0]}
+                            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                        </Link>
+                    </Reveal>
+                </div>
+            </div>
+        </section>
+    );
+}
+
+/* 7. Proof --------------------------------------------------------------- */
+
+function Proof() {
     return (
         <section className="py-20 sm:py-28">
             <div className="mx-auto max-w-6xl px-5 sm:px-8">
                 <Reveal>
-                    <h2 className="text-center font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
-                        What clients say
-                    </h2>
+                    <SectionHead center title="Measurable shifts from leaders like you" />
                 </Reveal>
                 <div className="mt-12 grid gap-5 lg:grid-cols-3">
                     {testimonials.map((t, i) => (
                         <Reveal key={t.name} delay={i * 80} className="h-full">
                             <figure className="flex h-full flex-col rounded-2xl border border-line bg-cream p-7">
-                                <div className="flex gap-0.5 text-brand">
+                                <p className="font-display text-lg font-bold leading-snug text-navy">
+                                    {testimonialOutcomes[i]}
+                                </p>
+                                <div className="mt-3 flex gap-0.5 text-brand">
                                     {Array.from({ length: 5 }).map((_, s) => (
-                                        <Star
-                                            key={s}
-                                            className="size-4 fill-current"
-                                        />
+                                        <Star key={s} className="size-4 fill-current" />
                                     ))}
                                 </div>
-                                <blockquote className="mt-4 flex-grow text-[15px] leading-relaxed text-ink/80">
-                                    {t.quote}
+                                <blockquote className="mt-4 flex-grow text-[15px] leading-relaxed text-navy/80">
+                                    &ldquo;{t.quote}&rdquo;
                                 </blockquote>
-                                <figcaption className="mt-5 font-display text-sm font-bold text-ink">
+                                <figcaption className="mt-5 text-sm font-semibold text-slate">
                                     {t.name}
                                 </figcaption>
                             </figure>
@@ -433,153 +442,5 @@ function Testimonials() {
                 </div>
             </div>
         </section>
-    );
-}
-
-function FinalCta() {
-    return (
-        <section className="px-5 py-20 sm:px-8 sm:py-28">
-            <Reveal>
-                <div className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-brand px-6 py-14 text-center sm:px-12 sm:py-20">
-                    <div
-                        aria-hidden
-                        className="pointer-events-none absolute -left-10 -top-10 size-48 rounded-full bg-white/10"
-                    />
-                    <div
-                        aria-hidden
-                        className="pointer-events-none absolute -bottom-12 -right-8 size-56 rounded-full bg-black/10"
-                    />
-                    <div className="relative">
-                        <h2 className="mx-auto max-w-2xl font-display text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">
-                            Get your free Digital Media Marketing audit.
-                        </h2>
-                        <p className="mx-auto mt-5 max-w-xl text-lg text-white/85">
-                            Take the 2-minute quiz. Get a personalised snapshot of where
-                            your business stands online, what to fix first, and which
-                            service is the right next step for you.
-                        </p>
-                        <a
-                            href={config.quizUrl}
-                            className="group mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-4 text-base font-bold text-brand shadow-lg transition-transform hover:-translate-y-0.5"
-                        >
-                            Start the free audit
-                            <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" />
-                        </a>
-                    </div>
-                </div>
-            </Reveal>
-        </section>
-    );
-}
-
-function TrustStrip() {
-    return (
-        <section className="border-t border-line bg-cream py-10">
-            <Reveal>
-                <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 px-5 sm:flex-row sm:justify-center sm:gap-8 sm:px-8">
-                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">
-                        Accredited &amp; assured
-                    </p>
-                    <div className="flex items-center gap-6">
-                        <Image
-                            src="/badge-ai-business-mentors.png"
-                            alt="AI for Business Mentors, ILM Assured"
-                            width={400}
-                            height={400}
-                            className="h-14 w-auto"
-                        />
-                        <Image
-                            src="/badge-emcc-eia.png"
-                            alt="EMCC Global Individual Accreditation, EIA Practitioner"
-                            width={529}
-                            height={306}
-                            className="h-11 w-auto"
-                        />
-                    </div>
-                </div>
-            </Reveal>
-        </section>
-    );
-}
-
-function Footer() {
-    return (
-        <footer className="border-t border-line bg-paper">
-            <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
-                <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
-                    <div className="max-w-sm">
-                        <Logo />
-                        <p className="mt-4 text-sm leading-relaxed text-muted">
-                            {config.brand.tagline} A digital media marketing consultancy
-                            helping business owners turn followers into customers.
-                        </p>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-10 sm:gap-16">
-                        <div>
-                            <p className="font-display text-sm font-bold text-ink">
-                                Explore
-                            </p>
-                            <ul className="mt-3 space-y-2.5 text-sm text-muted">
-                                <li>
-                                    <a className="hover:text-brand" href="#program">
-                                        The 7 C&apos;s
-                                    </a>
-                                </li>
-                                <li>
-                                    <a className="hover:text-brand" href="#services">
-                                        Services
-                                    </a>
-                                </li>
-                                <li>
-                                    <a className="hover:text-brand" href={config.quizUrl}>
-                                        Free audit
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-                        <div>
-                            <p className="font-display text-sm font-bold text-ink">
-                                Connect
-                            </p>
-                            <ul className="mt-3 space-y-2.5 text-sm text-muted">
-                                <li>
-                                    <a
-                                        className="hover:text-brand"
-                                        href={`mailto:${config.contact.email}`}
-                                    >
-                                        {config.contact.email}
-                                    </a>
-                                </li>
-                                <li>
-                                    <a
-                                        className="hover:text-brand"
-                                        href={config.social.linkedin}
-                                    >
-                                        LinkedIn
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <div className="mt-12 flex flex-col gap-2 border-t border-line pt-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-                    <p>
-                        © {new Date().getFullYear()} {config.brand.name}. All rights
-                        reserved.
-                    </p>
-                    <p>Use digital media to grow your business.</p>
-                </div>
-            </div>
-        </footer>
-    );
-}
-
-function SectionEyebrow({ children }: { children: React.ReactNode }) {
-    return (
-        <span className="font-display text-xs font-bold uppercase tracking-[0.2em] text-brand">
-            {children}
-        </span>
     );
 }
